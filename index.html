@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exploring Nanotechnology: The Invisible Revolution</title>
+    <!-- AOS CSS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #030a16;
+            --primary-blue: #0077b6;
+            --accent-blue: #00b4d8;
+            --text-light: #f8f9fa;
+            --text-muted: #a0aab5;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --header-bg: rgba(3, 10, 22, 0.85);
+            --section-alt-bg: #01060e;
+        }
+
+        /* Light Mode Variables */
+        body.light-theme {
+            --bg-dark: #f4f7f6;
+            --primary-blue: #0077b6;
+            --accent-blue: #0077b6;
+            --text-light: #1a202c;
+            --text-muted: #4a5568;
+            --card-bg: #ffffff;
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --header-bg: rgba(244, 247, 246, 0.9);
+            --section-alt-bg: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            backdrop-filter: blur(12px);
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        .theme-btn {
+            background: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--text-light);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 1.5rem;
+        }
+
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--text-light), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--accent-blue);
+            padding: 0.8rem 2.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid var(--accent-blue);
+            border-radius: 50px;
+            box-shadow: 0 0 15px rgba(0, 180, 216, 0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-blue);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: var(--accent-blue);
+            margin-top: 10px;
+            border-radius: 2px;
+        }
+
+        /* Quantum Dot Simulator Styling */
+        .simulator-box {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .sim-controls label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .sim-slider {
+            width: 100%;
+            margin: 1rem 0;
+            accent-color: var(--accent-blue);
+        }
+
+        .sim-readout {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        #qd-canvas {
+            background: #000;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Table Styling */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .comparison-table th {
+            background: rgba(0, 119, 182, 0.15);
+            color: var(--accent-blue);
+            font-size: 1rem;
+        }
+
+        .comparison-table td {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Timeline Styling */
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+            padding-left: 2rem;
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        .timeline-item {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.65rem;
+            top: 0.2rem;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            box-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 1.2rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            margin-top: 0.5rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .card h3 {
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .interactive-section {
+            background-color: var(--section-alt-bg);
+            padding: 5rem 10%;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            margin-top: 4rem;
+        }
+
+        .converter-box, .quiz-box {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            max-width: 550px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .converter-box input {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 1rem 0;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-light);
+        }
+
+        .interactive-section button {
+            background-color: var(--accent-blue);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quiz-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .quiz-opt {
+            background: rgba(255, 255, 255, 0.05) !important;
+            color: var(--text-light) !important;
+            border: 1px solid var(--glass-border) !important;
+            border-radius: 8px !important;
+            padding: 0.7rem !important;
+        }
+
+        #result, #quiz-result {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-blue);
+        }
+
+        footer {
+            background-color: var(--bg-dark);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--glass-border);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <header>
+        <div class="logo">NanoSci <span>Lab</span></div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#simulator">Simulator</a>
+            <a href="#comparison">Bulk vs Nano</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#interactive">Tools</a>
+            <button class="theme-btn" onclick="toggleTheme()">Toggle Academic Mode</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 data-aos="fade-down">The Invisible Revolution</h1>
+        <p data-aos="fade-up">Engineering matter at the atomic scale to shape the future of science, medicine, and technology.</p>
+        <a href="#about" class="btn" data-aos="zoom-in">Explore The Realm</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container" data-aos="fade-up">
+        <h2>What is Nanotechnology?</h2>
+        <p>
+            Nanotechnology is the understanding and control of matter at dimensions between <strong>1 and 100 nanometers</strong>. 
+            At this scale, classical physics laws yield to quantum mechanical phenomena, completely altering material behavior, reactivity, and electronic structures.
+        </p>
+    </section>
+
+    <!-- 1. Interactive Virtual Lab / Quantum Dot Simulator -->
+    <section id="simulator" class="container" data-aos="fade-up">
+        <h2>Interactive Quantum Dot Simulator</h2>
+        <p>Adjust nanoparticle diameter to observe how <strong>Quantum Confinement Effect</strong> dictates emission wavelength and fluorescence color.</p>
+
+        <div class="simulator-box">
+            <div class="sim-controls">
+                <label for="qd-size">Nanoparticle Size: <span id="size-val">2.0</span> nm</label>
+                <input type="range" id="qd-size" class="sim-slider" min="2" max="6" step="0.1" value="2.0" oninput="updateSimulator(this.value)">
+                
+                <div class="sim-readout">
+                    <p><strong>Band Gap Energy ($E_g$):</strong> <span id="energy-val">2.84</span> eV</p>
+                    <p><strong>Emitted Wavelength ($\lambda$):</strong> <span id="wave-val">436</span> nm</p>
+                    <p><strong>Emitted Light:</strong> <span id="color-name" style="color:#00e5ff; font-weight:bold;">Blue / Violet</span></p>
+                </div>
+            </div>
+            
+            <div>
+                <canvas id="qd-canvas" width="220" height="220"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Bulk vs Nano Comparison Table -->
+    <section id="comparison" class="container" data-aos="fade-up">
+        <h2>Bulk vs. Nanoscale Behavior</h2>
+        <p>Materials undergo drastic property shifts when scaled down to the nanoscale:</p>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Material</th>
+                    <th>Bulk State Property</th>
+                    <th>Nanoscale State Property</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Gold (Au)</strong></td>
+                    <td>Chemically inert, metallic yellow luster.</td>
+                    <td>Highly reactive catalyst, appears ruby red or purple (Surface Plasmon Resonance).</td>
+                </tr>
+                <tr>
+                    <td><strong>Aluminum (Al)</strong></td>
+                    <td>Stable structural metal used in foil and cans.</td>
+                    <td>Highly reactive, explosive nanopowder used in rocket propellants.</td>
+                </tr>
+                <tr>
+                    <td><strong>Carbon (C)</strong></td>
+                    <td>Soft graphite or rigid diamond.</td>
+                    <td>Carbon Nanotubes: $100\times$ stronger than steel at $1/6^{\text{th}}$ the weight.</td>
+                </tr>
+                <tr>
+                    <td><strong>Zinc Oxide (ZnO)</strong></td>
+                    <td>Opaque white pigment used in traditional paints.</td>
+                    <td>Completely transparent, ideal for modern UV-blocking sunscreens.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 3. Historical Timeline -->
+    <section id="timeline" class="container" data-aos="fade-up">
+        <h2>Milestones in Nanotechnology</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">1959</div>
+                <div class="timeline-content">
+                    <h3>Richard Feynman's Visionary Talk</h3>
+                    <p>Physicist Richard Feynman delivers "There's Plenty of Room at the Bottom", conceptualizing atom-by-atom manipulation.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">1974</div>
+                <div class="timeline-content">
+                    <h3>Coining "Nanotechnology"</h3>
+                    <p>Professor Norio Taniguchi explicitly coins the term to describe precision manufacturing of materials at the nanometer level.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">1981</div>
+                <div class="timeline-content">
+                    <h3>Scanning Tunneling Microscope (STM)</h3>
+                    <p>Gerd Binnig and Heinrich Rohrer invent the STM, enabling scientists to image and manipulate individual atoms for the first time.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">1991</div>
+                <div class="timeline-content">
+                    <h3>Discovery of Carbon Nanotubes</h3>
+                    <p>Sumio Iijima discovers tubular carbon structures, launching modern research into high-strength 1D nanomaterials.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive Tools & Quiz -->
+    <section id="interactive" class="interactive-section">
+        <h2 data-aos="fade-down" style="text-align: center;">Interactive Demonstrations</h2>
+        
+        <div class="converter-box" data-aos="zoom-in">
+            <h3>Scale Converter</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Convert macroscopic lengths to nanoscale:</p>
+            <input type="number" id="meters" placeholder="Enter length in meters (e.g., 0.000001)" step="any">
+            <button onclick="convertToNano()">Convert to Nanometers</button>
+            <div id="result">0 nm</div>
+        </div>
+
+        <div class="quiz-box" data-aos="zoom-in" data-aos-delay="200">
+            <h3>Quick Knowledge Check</h3>
+            <p id="quiz-q" style="margin: 1rem 0;">Why do small Gold Nanoparticles emit red/purple light instead of yellow?</p>
+            <div class="quiz-btn-group">
+                <button class="quiz-opt" onclick="checkQuiz(false)">Chemical oxidation by atmospheric oxygen</button>
+                <button class="quiz-opt" onclick="checkQuiz(true)">Localized Surface Plasmon Resonance (LSPR)</button>
+                <button class="quiz-opt" onclick="checkQuiz(false)">Thermal heat expansion</button>
+            </div>
+            <div id="quiz-result"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Nanotechnology Scientific Overview | Academic Research Presentation</p>
+    </footer>
+
+    <!-- JS Libraries -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // Quantum Dot Simulator Logic
+        function updateSimulator(size) {
+            document.getElementById('size-val').innerText = parseFloat(size).toFixed(1);
+            
+            // Linear mapping for demonstration: 2nm -> 430nm (Blue), 6nm -> 650nm (Red)
+            const wavelength = Math.round(430 + (size - 2) * (650 - 430) / 4);
+            const energy = (1240 / wavelength).toFixed(2);
+            
+            document.getElementById('wave-val').innerText = wavelength;
+            document.getElementById('energy-val').innerText = energy;
+
+            let colorHex = "#00e5ff";
+            let colorName = "Blue / Violet";
+
+            if (wavelength >= 430 && wavelength < 490) {
+                colorHex = "#00b4d8"; colorName = "Blue";
+            } else if (wavelength >= 490 && wavelength < 560) {
+                colorHex = "#2ec4b6"; colorName = "Cyan / Green";
+            } else if (wavelength >= 560 && wavelength < 600) {
+                colorHex = "#ffb703"; colorName = "Yellow / Orange";
+            } else {
+                colorHex = "#e63946"; colorName = "Red";
+            }
+
+            document.getElementById('color-name').innerText = colorName;
+            document.getElementById('color-name').style.color = colorHex;
+
+            // Draw Canvas
+            const canvas = document.getElementById('qd-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const radius = (size / 6) * 65;
+
+            // Glow Effect
+            ctx.shadowBlur = 25;
+            ctx.shadowColor = colorHex;
+
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2, canvas.height / 2, radius, 0, Math.PI * 2);
+            ctx.fillStyle = colorHex;
+            ctx.fill();
+            ctx.shadowBlur = 0; // Reset
+        }
+
+        // Initial simulator render
+        updateSimulator(2.0);
+
+        // Theme Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+        }
+
+        // Converter
+        function convertToNano() {
+            const inputMeters = document.getElementById('meters').value;
+            const resultDiv = document.getElementById('result');
+
+            if (inputMeters === "" || inputMeters < 0) {
+                resultDiv.innerHTML = "Please enter a valid positive number.";
+                resultDiv.style.color = "#ff4d4d";
+                return;
+            }
+
+            const nanometers = inputMeters * 1e9;
+            resultDiv.style.color = "var(--accent-blue)";
+            resultDiv.innerHTML = `${inputMeters} m = <strong>${nanometers.toLocaleString()}</strong> nm`;
+        }
+
+        // Quiz
+        function checkQuiz(isCorrect) {
+            const qResult = document.getElementById('quiz-result');
+            if (isCorrect) {
+                qResult.innerHTML = "Correct! Localized Surface Plasmon Resonance causes collective electron oscillation at specified light wavelengths.";
+                qResult.style.color = "var(--accent-blue)";
+            } else {
+                qResult.innerHTML = "Incorrect! Try again.";
+                qResult.style.color = "#ff4d4d";
+            }
+        }
+
+        // Background Particles
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 70, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#ffffff" },
+                "opacity": { "value": 0.2 },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#0077b6", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 1.5 }
+            },
+            "interactivity": { "events": { "onhover": { "enable": true, "mode": "grab" } } },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
